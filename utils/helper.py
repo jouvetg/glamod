@@ -993,6 +993,9 @@ def compare_velocity_misfit(input_file, run_dirs, year=2020):
     a small RMSE.
     """
     import os, yaml
+    if not run_dirs:
+        print("No runs found: run the grid search first (igm_run -m +experiment=params_sensitivity ...)")
+        return
     ds_in = xr.open_dataset(input_file)
     maps = {}
     for run in run_dirs:

@@ -56,7 +56,9 @@ mont-mine/
 ├── experiment/
 │   ├── params_sensitivity.yaml  1-year runs from today: ice-flow calibration (Step 1)
 │   └── params.yaml              1700-2024, ELA-based SMB (+ ice flow, emulator, run folder)
-└── outputs/, data/              created by IGM (outputs/params/ = run of params.yaml)
+├── data/
+│   └── mont-mine-extended.nc    optional extended domain (last slide); oggm_shop adds its data here
+└── outputs/                     created by IGM (outputs/params/ = run of params.yaml)
 ```
 
 ---
@@ -70,7 +72,7 @@ mont-mine/
 $$SMB(z) = \beta\,(z - z_{ELA}), \quad \beta = \texttt{gradabl} \text{ below},\ \texttt{gradacc} \text{ above, capped at } \texttt{accmax}$$
 
 - Ice flow: `dahunet_edu`, `tau_ref`, `arrhenius`; grid: `ratio: 2` for tests, **`ratio: 1` for final runs**
-- ⚠️ **Model limit**: the domain (set by `oggm_shop`) is a bit short down-valley: the furthest samples may be outside
+- ⚠️ **Model limit**: the domain (set by `oggm_shop`) is a bit short down-valley: the furthest samples may be outside ➡️ optional extended domain (last slide)
 
 ---
 
@@ -142,3 +144,20 @@ igm_run +experiment=my.params
 - **Climate-driven SMB** instead of a prescribed ELA: `climate` + `smb` with `method: oggm`, as in the mini-project (`session2/my-glacier/experiment/params_past.yaml`). Observed climate from 1901; before 1901, the cooling is set with `delta_temp` in `clim_trend_array`
 - **Second set of sample sites**: `Samples_XXXX.csv` (IDs `19FER...`, indicative; some IDs are duplicated): `plot_thk_at_samples(..., "Samples_XXXX.csv")`
 - **Other parameters**: SMB gradients and maximum accumulation (`gradabl`, `gradacc`, `accmax`): how sensitive are the deglaciation dates?
+
+---
+
+# Optional: extended domain
+
+Only if samples are outside the domain, or if your glacier reaches its edge:
+
+- `data/mont-mine-extended.nc`: the same data, extended **2 km down-valley** with the swissALTI3D topography (swisstopo)
+- In your parameter file (e.g. `my.params.yaml`), swap the two `filename` lines of `inputs: local:`, then re-run:
+
+```yaml
+  local:
+    # filename: ${inputs.oggm_shop.filename}     # DEFAULT: the domain made by oggm_shop
+    filename: mont-mine-extended.nc          # OPTIONAL: domain extended 2 km down-valley
+```
+
+The default set-up (`oggm_shop`) is unchanged

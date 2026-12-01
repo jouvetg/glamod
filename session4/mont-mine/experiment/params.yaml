@@ -16,7 +16,8 @@ inputs:
     thk_source: millan_ice_thickness                # initial ice thickness (Millan et al., 2022)
     filename: input_${inputs.oggm_shop.RGI_ID}.nc
   local:
-    filename: ${inputs.oggm_shop.filename}
+    filename: ${inputs.oggm_shop.filename}     # DEFAULT: the domain made by oggm_shop
+    # filename: mont-mine-extended.nc          # OPTIONAL: domain extended 2 km down-valley (swissALTI3D), see the slides
     coarsening:
       ratio: 2              # GRID: 2 = twice coarser grid -> fast test runs; set 1 for your final runs
 
