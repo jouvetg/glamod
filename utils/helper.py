@@ -1045,6 +1045,9 @@ def _read_samples(samples_file):
     """Read a sample CSV: first column = ID, last two columns = UTM x, y (same projection as IGM)."""
     import pandas as pd
     df = pd.read_csv(samples_file)
+    dup = df.iloc[:, 0][df.iloc[:, 0].duplicated()].unique()
+    if len(dup):
+        print(f"Warning: duplicated sample IDs in {samples_file}: {', '.join(map(str, dup))}")
     return list(df.iloc[:, 0]), df.iloc[:, -2].to_numpy(float), df.iloc[:, -1].to_numpy(float)
 
 
@@ -1075,7 +1078,9 @@ def plot_samples_map(nc_file, samples_file='Samples_2024.csv', year=None):
 def plot_thk_at_samples(nc_file, samples_file='Samples_2024.csv', ages=None, thk_min=1.0):
     """
     Ice thickness through time at each sample site, and the modelled deglaciation year
-    (last time the site is ice-covered, thickness > thk_min).
+    (first output after the last time the site is ice-covered, thickness > thk_min).
+    Sites never ice-covered, still ice-covered at the end, or outside the model domain have no
+    deglaciation year (NaN): see the column `status`.
 
     ages : optional dict {sample_id: measured age in years before 2024 (or calendar year if > 1000)}
     Returns a pandas DataFrame with the modelled deglaciation year of each sample.
@@ -1091,20 +1096,31 @@ def plot_thk_at_samples(nc_file, samples_file='Samples_2024.csv', ages=None, thk
     for i in range(n):
         h = thk.isel(s=i).values
         covered = np.where(h > thk_min)[0]
-        deglac = times[covered[-1] + 1] if len(covered) and covered[-1] + 1 < len(times) else (np.nan if len(covered) else times[0])
+        deglac = np.nan
+        if np.all(np.isnan(h)):
+            status = 'outside the model domain'
+        elif not len(covered):
+            status = 'never ice-covered'
+        elif covered[-1] + 1 >= len(times):
+            status = 'still ice-covered at the end'
+        else:
+            deglac, status = times[covered[-1] + 1], 'deglaciated'
         ax = axs[i, 0]
         ax.plot(times, h, 'k')
         if np.isfinite(deglac):
             ax.axvline(deglac, color='b', ls='--', label=f'modelled ice-free: {deglac:.0f}')
+        else:
+            ax.text(0.01, 0.8, f'modelled: {status}', transform=ax.transAxes, color='b', fontsize=9, va='center')
         if ages and ids[i] in ages:
             a = ages[ids[i]]
             yr = a if a > 1000 else 2024 - a
             ax.axvline(yr, color='r', label=f'measured: {yr:.0f}')
         ax.set_ylabel('thk (m)')
         ax.set_title(f'Sample {ids[i]}', fontsize=10)
-        ax.legend(loc='upper right', fontsize=8)
-        rows.append(dict(sample=ids[i], modelled_deglaciation=deglac,
-                         max_thk_m=float(np.nanmax(h)) if len(h) else np.nan))
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(loc='upper right', fontsize=8)
+        rows.append(dict(sample=ids[i], modelled_deglaciation=deglac, status=status,
+                         max_thk_m=np.nan if np.all(np.isnan(h)) else float(np.nanmax(h))))
     axs[-1, 0].set_xlabel('Year')
     plt.tight_layout()
     plt.show()

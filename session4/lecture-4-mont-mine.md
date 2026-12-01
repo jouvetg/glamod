@@ -51,7 +51,7 @@ cd ~/work/mont-mine              # run igm_run from HERE
 ```
 mont-mine/
 ├── analysis.ipynb               notebook: plots only (speeds, maps, sample sites, deglaciation years)
-├── Samples_2024.csv             sample sites (ID, CH1903 x/y, UTM32 x/y): indicative, replace by YOURS
+├── Samples_2024.csv             sample sites (ID, ..., UTM32 x/y): indicative, replace by YOURS
 ├── Samples_XXXX.csv             a second (indicative) set of sample sites (19FER...)
 ├── experiment/
 │   ├── params_sensitivity.yaml  1-year runs from today: ice-flow calibration (Step 1)
@@ -69,8 +69,8 @@ mont-mine/
 
 $$SMB(z) = \beta\,(z - z_{ELA}), \quad \beta = \texttt{gradabl} \text{ below},\ \texttt{gradacc} \text{ above, capped at } \texttt{accmax}$$
 
-- Ice flow: emulator `dahunet_edu`, `tau_ref`, `arrhenius` (all visible in `params.yaml`)
-- Grid: `coarsening: ratio: 2` for fast tests, **`ratio: 1` for your final runs**
+- Ice flow: `dahunet_edu`, `tau_ref`, `arrhenius`; grid: `ratio: 2` for tests, **`ratio: 1` for final runs**
+- ⚠️ **Model limit**: the domain (set by `oggm_shop`) is a bit short down-valley: the furthest samples may be outside
 
 ---
 
@@ -104,7 +104,7 @@ igm_run +experiment=params
 
 # Step 3 — Ice cover at YOUR sample sites
 
-The samples provided (`Samples_2024.csv`) are **only indicative**, to get things running: **replace them by your own samples** (same format: ID, CH1903 x/y, UTM32 x/y), and set `SAMPLES` in the first cell of the notebook
+The samples provided (`Samples_2024.csv`) are **only indicative**, to get things running: **replace them by your own samples** (CSV: **1st column = ID**, **last two = UTM 32N x, y**; others ignored), and set `SAMPLES` in the first cell of the notebook
 
 Notebook, section 3:
 
@@ -140,5 +140,5 @@ igm_run +experiment=my.params
 # To go further
 
 - **Climate-driven SMB** instead of a prescribed ELA: `climate` + `smb` with `method: oggm`, as in the mini-project (`session2/my-glacier/experiment/params_past.yaml`). Observed climate from 1901; before 1901, the cooling is set with `delta_temp` in `clim_trend_array`
-- **Second set of sample sites**: `Samples_XXXX.csv` (IDs `19FER...`, indicative), same format: `plot_thk_at_samples(..., "Samples_XXXX.csv")`
+- **Second set of sample sites**: `Samples_XXXX.csv` (IDs `19FER...`, indicative; some IDs are duplicated): `plot_thk_at_samples(..., "Samples_XXXX.csv")`
 - **Other parameters**: SMB gradients and maximum accumulation (`gradabl`, `gradacc`, `accmax`): how sensitive are the deglaciation dates?
