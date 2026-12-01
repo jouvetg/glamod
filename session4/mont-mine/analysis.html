@@ -541,7 +541,7 @@
 
 <span class="n">RGI_ID</span> <span class="o">=</span> <span class="s2">&quot;RGI2000-v7.0-G-11-00907&quot;</span>   <span class="c1"># Glacier du Mont Miné</span>
 <span class="n">INPUT</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;data/input_</span><span class="si">{</span><span class="n">RGI_ID</span><span class="si">}</span><span class="s2">.nc&quot;</span>
-<span class="n">SAMPLES</span> <span class="o">=</span> <span class="s2">&quot;Samples_2024.csv&quot;</span>          <span class="c1"># sample sites (ID, CH1903 x/y, UTM32 x/y): indicative, replace by YOUR file</span>
+<span class="n">SAMPLES</span> <span class="o">=</span> <span class="s2">&quot;Samples_2024.csv&quot;</span>          <span class="c1"># sample sites (1st column ID, last two UTM32 x, y): indicative, replace by YOUR file</span>
 </pre></div>
 </div>
 </div>
@@ -590,7 +590,8 @@
 </section>
 <section id="ice-cover-at-the-sample-sites">
 <h2>3. Ice cover at the sample sites<a class="headerlink" href="#ice-cover-at-the-sample-sites" title="Link to this heading">#</a></h2>
-<p>The samples provided (<code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>) are <strong>only indicative</strong>, to get things running: put <strong>your own samples</strong> in a file of the same format (ID, CH1903 x/y, UTM32 x/y) in this folder, and set <code class="docutils literal notranslate"><span class="pre">SAMPLES</span></code> in the first cell.</p>
+<p>The samples provided (<code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>) are <strong>only indicative</strong>, to get things running: put <strong>your own samples</strong> in a CSV file in this folder (<strong>first column = ID</strong>, <strong>last two columns = UTM zone 32N x, y</strong>, as in <code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>; other columns are ignored), and set <code class="docutils literal notranslate"><span class="pre">SAMPLES</span></code> in the first cell.</p>
+<p>⚠️ <strong>Model limit</strong>: the model domain is set by <code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code> (a fixed margin around today’s glacier) and is a bit short down-valley (north). The glacier cannot advance beyond it, so the samples furthest down-valley may be <strong>outside the domain</strong> (<code class="docutils literal notranslate"><span class="pre">status</span></code> = “outside the model domain”) or too close to its edge to be reproduced: interpret them with care.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plot_samples_map</span><span class="p">(</span><span class="n">INPUT</span><span class="p">,</span> <span class="n">SAMPLES</span><span class="p">)</span>                   <span class="c1"># today&#39;s glacier and the sample sites</span>
@@ -609,7 +610,7 @@
 </section>
 <section id="modelled-deglaciation-years-vs-measured-ages">
 <h2>4. Modelled deglaciation years vs measured ages<a class="headerlink" href="#modelled-deglaciation-years-vs-measured-ages" title="Link to this heading">#</a></h2>
-<p>Ice thickness through time at each site, and the modelled deglaciation year (last time the site is covered by ice). Enter <strong>your</strong> measured ages in <code class="docutils literal notranslate"><span class="pre">ages</span></code> (calendar years, or years before 2024).</p>
+<p>Ice thickness through time at each site, and the modelled deglaciation year (last time the site is covered by ice; sites never covered, still covered or outside the domain have none, see <code class="docutils literal notranslate"><span class="pre">status</span></code>). Enter <strong>your</strong> measured ages in <code class="docutils literal notranslate"><span class="pre">ages</span></code> (calendar years, or years before 2024).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ages</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># e.g. {&quot;24FER1&quot;: 1890, &quot;24FER2&quot;: 1925, ...}  &lt;- measured ages</span>

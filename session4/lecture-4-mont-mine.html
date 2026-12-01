@@ -585,7 +585,7 @@
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mont-mine/
 ├── analysis.ipynb               notebook: plots only (speeds, maps, sample sites, deglaciation years)
-├── Samples_2024.csv             sample sites (ID, CH1903 x/y, UTM32 x/y): indicative, replace by YOURS
+├── Samples_2024.csv             sample sites (ID, ..., UTM32 x/y): indicative, replace by YOURS
 ├── Samples_XXXX.csv             a second (indicative) set of sample sites (19FER...)
 ├── experiment/
 │   ├── params_sensitivity.yaml  1-year runs from today: ice-flow calibration (Step 1)
@@ -605,8 +605,8 @@
 <div class="math notranslate nohighlight">
 \[SMB(z) = \beta\,(z - z_{ELA}), \quad \beta = \texttt{gradabl} \text{ below},\ \texttt{gradacc} \text{ above, capped at } \texttt{accmax}\]</div>
 <ul class="simple">
-<li><p>Ice flow: emulator <code class="docutils literal notranslate"><span class="pre">dahunet_edu</span></code>, <code class="docutils literal notranslate"><span class="pre">tau_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">arrhenius</span></code> (all visible in <code class="docutils literal notranslate"><span class="pre">params.yaml</span></code>)</p></li>
-<li><p>Grid: <code class="docutils literal notranslate"><span class="pre">coarsening:</span> <span class="pre">ratio:</span> <span class="pre">2</span></code> for fast tests, <strong><code class="docutils literal notranslate"><span class="pre">ratio:</span> <span class="pre">1</span></code> for your final runs</strong></p></li>
+<li><p>Ice flow: <code class="docutils literal notranslate"><span class="pre">dahunet_edu</span></code>, <code class="docutils literal notranslate"><span class="pre">tau_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">arrhenius</span></code>; grid: <code class="docutils literal notranslate"><span class="pre">ratio:</span> <span class="pre">2</span></code> for tests, <strong><code class="docutils literal notranslate"><span class="pre">ratio:</span> <span class="pre">1</span></code> for final runs</strong></p></li>
+<li><p>⚠️ <strong>Model limit</strong>: the domain (set by <code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code>) is a bit short down-valley: the furthest samples may be outside</p></li>
 </ul>
 </section>
 <hr class="docutils" />
@@ -641,7 +641,7 @@ igm_run<span class="w"> </span>-m<span class="w"> </span>+experiment<span class=
 <hr class="docutils" />
 <section class="tex2jax_ignore mathjax_ignore" id="step-3-ice-cover-at-your-sample-sites">
 <h1>Step 3 — Ice cover at YOUR sample sites<a class="headerlink" href="#step-3-ice-cover-at-your-sample-sites" title="Link to this heading">#</a></h1>
-<p>The samples provided (<code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>) are <strong>only indicative</strong>, to get things running: <strong>replace them by your own samples</strong> (same format: ID, CH1903 x/y, UTM32 x/y), and set <code class="docutils literal notranslate"><span class="pre">SAMPLES</span></code> in the first cell of the notebook</p>
+<p>The samples provided (<code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>) are <strong>only indicative</strong>, to get things running: <strong>replace them by your own samples</strong> (CSV: <strong>1st column = ID</strong>, <strong>last two = UTM 32N x, y</strong>; others ignored), and set <code class="docutils literal notranslate"><span class="pre">SAMPLES</span></code> in the first cell of the notebook</p>
 <p>Notebook, section 3:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">plot_samples_map</span></code>: today’s glacier and the sample sites, and the modelled LIA glacier (1850)</p></li>
@@ -676,7 +676,7 @@ igm_run<span class="w"> </span>-m<span class="w"> </span>+experiment<span class=
 <h1>To go further<a class="headerlink" href="#to-go-further" title="Link to this heading">#</a></h1>
 <ul class="simple">
 <li><p><strong>Climate-driven SMB</strong> instead of a prescribed ELA: <code class="docutils literal notranslate"><span class="pre">climate</span></code> + <code class="docutils literal notranslate"><span class="pre">smb</span></code> with <code class="docutils literal notranslate"><span class="pre">method:</span> <span class="pre">oggm</span></code>, as in the mini-project (<code class="docutils literal notranslate"><span class="pre">session2/my-glacier/experiment/params_past.yaml</span></code>). Observed climate from 1901; before 1901, the cooling is set with <code class="docutils literal notranslate"><span class="pre">delta_temp</span></code> in <code class="docutils literal notranslate"><span class="pre">clim_trend_array</span></code></p></li>
-<li><p><strong>Second set of sample sites</strong>: <code class="docutils literal notranslate"><span class="pre">Samples_XXXX.csv</span></code> (IDs <code class="docutils literal notranslate"><span class="pre">19FER...</span></code>, indicative), same format: <code class="docutils literal notranslate"><span class="pre">plot_thk_at_samples(...,</span> <span class="pre">&quot;Samples_XXXX.csv&quot;)</span></code></p></li>
+<li><p><strong>Second set of sample sites</strong>: <code class="docutils literal notranslate"><span class="pre">Samples_XXXX.csv</span></code> (IDs <code class="docutils literal notranslate"><span class="pre">19FER...</span></code>, indicative; some IDs are duplicated): <code class="docutils literal notranslate"><span class="pre">plot_thk_at_samples(...,</span> <span class="pre">&quot;Samples_XXXX.csv&quot;)</span></code></p></li>
 <li><p><strong>Other parameters</strong>: SMB gradients and maximum accumulation (<code class="docutils literal notranslate"><span class="pre">gradabl</span></code>, <code class="docutils literal notranslate"><span class="pre">gradacc</span></code>, <code class="docutils literal notranslate"><span class="pre">accmax</span></code>): how sensitive are the deglaciation dates?</p></li>
 </ul>
 </section>
