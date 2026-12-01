@@ -363,6 +363,7 @@
 
 
 
+
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Glacier du Mont Miné — visualize the results</a></li>
 </ul>
 
@@ -592,6 +593,7 @@
 <h2>3. Ice cover at the sample sites<a class="headerlink" href="#ice-cover-at-the-sample-sites" title="Link to this heading">#</a></h2>
 <p>The samples provided (<code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>) are <strong>only indicative</strong>, to get things running: put <strong>your own samples</strong> in a CSV file in this folder (<strong>first column = ID</strong>, <strong>last two columns = UTM zone 32N x, y</strong>, as in <code class="docutils literal notranslate"><span class="pre">Samples_2024.csv</span></code>; other columns are ignored), and set <code class="docutils literal notranslate"><span class="pre">SAMPLES</span></code> in the first cell.</p>
 <p>⚠️ <strong>Model limit</strong>: the model domain is set by <code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code> (a fixed margin around today’s glacier) and is a bit short down-valley (north). The glacier cannot advance beyond it, so the samples furthest down-valley may be <strong>outside the domain</strong> (<code class="docutils literal notranslate"><span class="pre">status</span></code> = “outside the model domain”) or too close to its edge to be reproduced: interpret them with care.</p>
+<p>➡️ <strong>Optional extended domain</strong>: <code class="docutils literal notranslate"><span class="pre">data/mont-mine-extended.nc</span></code> contains the same data, extended <strong>2 km down-valley</strong> with the swissALTI3D topography (swisstopo). To use it, in your parameter file (e.g. <code class="docutils literal notranslate"><span class="pre">my.params.yaml</span></code>), swap the two <code class="docutils literal notranslate"><span class="pre">filename</span></code> lines of the block <code class="docutils literal notranslate"><span class="pre">inputs:</span> <span class="pre">local:</span></code> (comment the default line, uncomment <code class="docutils literal notranslate"><span class="pre">filename:</span> <span class="pre">mont-mine-extended.nc</span></code>), then re-run. The default (<code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code>) set-up stays unchanged.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plot_samples_map</span><span class="p">(</span><span class="n">INPUT</span><span class="p">,</span> <span class="n">SAMPLES</span><span class="p">)</span>                   <span class="c1"># today&#39;s glacier and the sample sites</span>

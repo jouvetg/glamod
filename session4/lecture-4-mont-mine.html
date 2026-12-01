@@ -366,6 +366,7 @@
 
 
 
+
 <li class="toctree-l1"><a class="reference internal" href="mont-mine/analysis.html">Glacier du Mont Miné — visualize the results</a></li>
 </ul>
 
@@ -523,6 +524,7 @@
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-calibration-of-the-ela-history-your-turn">Step 4 — Calibration of the ELA history: your turn!</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">Questions</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#to-go-further">To go further</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-extended-domain">Optional: extended domain</a></li>
 </ul>
 
             </nav>
@@ -590,7 +592,9 @@
 ├── experiment/
 │   ├── params_sensitivity.yaml  1-year runs from today: ice-flow calibration (Step 1)
 │   └── params.yaml              1700-2024, ELA-based SMB (+ ice flow, emulator, run folder)
-└── outputs/, data/              created by IGM (outputs/params/ = run of params.yaml)
+├── data/
+│   └── mont-mine-extended.nc    optional extended domain (last slide); oggm_shop adds its data here
+└── outputs/                     created by IGM (outputs/params/ = run of params.yaml)
 </pre></div>
 </div>
 </section>
@@ -606,7 +610,7 @@
 \[SMB(z) = \beta\,(z - z_{ELA}), \quad \beta = \texttt{gradabl} \text{ below},\ \texttt{gradacc} \text{ above, capped at } \texttt{accmax}\]</div>
 <ul class="simple">
 <li><p>Ice flow: <code class="docutils literal notranslate"><span class="pre">dahunet_edu</span></code>, <code class="docutils literal notranslate"><span class="pre">tau_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">arrhenius</span></code>; grid: <code class="docutils literal notranslate"><span class="pre">ratio:</span> <span class="pre">2</span></code> for tests, <strong><code class="docutils literal notranslate"><span class="pre">ratio:</span> <span class="pre">1</span></code> for final runs</strong></p></li>
-<li><p>⚠️ <strong>Model limit</strong>: the domain (set by <code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code>) is a bit short down-valley: the furthest samples may be outside</p></li>
+<li><p>⚠️ <strong>Model limit</strong>: the domain (set by <code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code>) is a bit short down-valley: the furthest samples may be outside ➡️ optional extended domain (last slide)</p></li>
 </ul>
 </section>
 <hr class="docutils" />
@@ -679,6 +683,21 @@ igm_run<span class="w"> </span>-m<span class="w"> </span>+experiment<span class=
 <li><p><strong>Second set of sample sites</strong>: <code class="docutils literal notranslate"><span class="pre">Samples_XXXX.csv</span></code> (IDs <code class="docutils literal notranslate"><span class="pre">19FER...</span></code>, indicative; some IDs are duplicated): <code class="docutils literal notranslate"><span class="pre">plot_thk_at_samples(...,</span> <span class="pre">&quot;Samples_XXXX.csv&quot;)</span></code></p></li>
 <li><p><strong>Other parameters</strong>: SMB gradients and maximum accumulation (<code class="docutils literal notranslate"><span class="pre">gradabl</span></code>, <code class="docutils literal notranslate"><span class="pre">gradacc</span></code>, <code class="docutils literal notranslate"><span class="pre">accmax</span></code>): how sensitive are the deglaciation dates?</p></li>
 </ul>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="optional-extended-domain">
+<h1>Optional: extended domain<a class="headerlink" href="#optional-extended-domain" title="Link to this heading">#</a></h1>
+<p>Only if samples are outside the domain, or if your glacier reaches its edge:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/mont-mine-extended.nc</span></code>: the same data, extended <strong>2 km down-valley</strong> with the swissALTI3D topography (swisstopo)</p></li>
+<li><p>In your parameter file (e.g. <code class="docutils literal notranslate"><span class="pre">my.params.yaml</span></code>), swap the two <code class="docutils literal notranslate"><span class="pre">filename</span></code> lines of <code class="docutils literal notranslate"><span class="pre">inputs:</span> <span class="pre">local:</span></code>, then re-run:</p></li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">local</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># filename: ${inputs.oggm_shop.filename}     # DEFAULT: the domain made by oggm_shop</span>
+<span class="w">    </span><span class="nt">filename</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mont-mine-extended.nc</span><span class="w">          </span><span class="c1"># OPTIONAL: domain extended 2 km down-valley</span>
+</pre></div>
+</div>
+<p>The default set-up (<code class="docutils literal notranslate"><span class="pre">oggm_shop</span></code>) is unchanged</p>
 </section>
 
     <script type="text/x-thebe-config">
@@ -758,6 +777,7 @@ igm_run<span class="w"> </span>-m<span class="w"> </span>+experiment<span class=
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-calibration-of-the-ela-history-your-turn">Step 4 — Calibration of the ELA history: your turn!</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#questions">Questions</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#to-go-further">To go further</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-extended-domain">Optional: extended domain</a></li>
 </ul>
 
   </nav></div>
